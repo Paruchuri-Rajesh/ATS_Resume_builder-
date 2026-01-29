@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    }
+  },
+  "description": "GitHub MCP Server Configuration",
+  "capabilities": [
+    "repository_listing",
+    "file_reading",
+    "readme_fetching",
+    "language_detection",
+    "user_profile"
+  ],
+  "usage": {
+    "profile_analyzer": "Fetch and analyze GitHub repositories and READMEs",
+    "skill_extraction": "Detect programming languages and frameworks from repos"
+  }
+}

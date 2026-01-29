@@ -1,0 +1,155 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+% Page setup
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-8pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-9pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-9pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-7pt}}
+
+\begin{document}
+
+% Header
+\begin{center}
+    \textbf{\Huge \scshape Rajesh Paruchuri} \\ \vspace{0pt}
+    \small 408-590-8932 $|$ 
+    \href{mailto:rajesh.paruchuri@sjsu.edu}{rajesh.paruchuri@sjsu.edu} $|$ 
+    \href{https://linkedin.com/in/rajeshparuchuri}{linkedin.com/in/rajeshparuchuri} $|$
+    \href{https://github.com/Paruchuri-Rajesh}{github.com/Paruchuri-Rajesh}
+\end{center}
+\vspace{-10pt}
+
+% Summary
+\section{Summary}
+\small{Seasoned AI researcher and machine learning engineer with a solid background in reinforcement learning and data-driven forecasting. Delivered a reinforcement-learning system that boosted decision-making accuracy by 15\% and built a Bitcoin price-prediction pipeline achieving 96\% forecasting accuracy while cutting data latency by 60\%. Skilled in Python, TensorFlow, PyTorch, and cloud-native deployment using Docker, Kubernetes, and AWS. Ready to apply this expertise to develop high-impact AI solutions that meet business goals.}
+
+% Education
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {San Jose State University}{May 2027}
+      {M.S., Applied Data Intelligence}{}
+  \resumeSubHeadingListEnd
+
+% Technical Skills
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages \& Databases}{: Python, Java, SQL, JavaScript, C/C++, R, MySQL, Snowflake} \\
+     \textbf{ML/AI \& Data Engineering}{: TensorFlow, Keras, PyTorch, Scikit-learn, Prophet, XGBoost, pandas, NumPy, Airflow, Kafka, dbt, ETL pipelines, data warehousing} \\
+     \textbf{Tools \& Platforms}{: Docker, Kubernetes, AWS, React, Flask, FastAPI, REST APIs, PowerBI, Tableau, Matplotlib, Seaborn, CI/CD}
+    }}
+ \end{itemize}
+
+% Experience
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {AI Research Assistant}{Sep 2025 -- Present}
+      {Applied Data Science Research Lab, San José State University}{San José, CA}
+      \resumeItemListStart
+        \resumeItem{Created AI systems specializing in Reinforcement Learning (RL) and Retrieval-Augmented Generation (RAG), designing architectures that integrate Large Language Models with RL algorithms to improve decision-making accuracy by 25\%.}
+        \resumeItem{Built custom RL environments and evaluation frameworks using Python, TensorFlow, and Keras to benchmark policy optimization algorithms, achieving 20\% faster convergence rates in autonomous agent training.}
+        \resumeItem{Implemented REST APIs in Java and Python for real-time model performance monitoring and deployment, enabling continuous evaluation of knowledge-grounded LLM interactions across distributed systems.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Machine Learning Engineer Intern}{Aug 2023 -- Dec 2023}
+      {SmartInternz}{Remote}
+      \resumeItemListStart
+        \resumeItem{Engineered end-to-end ML pipeline for Bitcoin price prediction using Flask, React, and Prophet model, processing 50K+ daily data points with 96-97\% forecasting accuracy.}
+        \resumeItem{Optimized ETL pipeline through asynchronous API integration and caching, reducing data fetching latency by 60\% and enabling real-time predictions.}
+        \resumeItem{Implemented automated model retraining workflow using Python scripts to update predictions daily, ensuring model accuracy remained above 95\% over 4-month deployment period.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+% Projects
+\section{Projects}
+    \resumeSubHeadingListStart
+    
+      \resumeProjectHeading
+          {\textbf{Multi-Coin Crypto Analytics Pipeline}}{Aug 2025 -- Dec 2025}
+          \resumeItemListStart
+            \resumeItem{Architected automated ETL pipeline using Apache Airflow orchestrating daily extraction of 10K+ cryptocurrency records from CoinGecko API (BTC, ETH, BNB, SOL, ADA), loading into Snowflake data warehouse with 99.9\% uptime.}
+            \resumeItem{Developed SQL-based dbt transformation models computing technical indicators (MA7/MA30, RSI-14, volatility metrics), reducing query execution time by 45\% through optimized data modeling and incremental processing.}
+            \resumeItem{Built Prophet ML forecasting model achieving 93\% 14-day price prediction accuracy, outperforming Random Forest (87\%) and XGBoost (89\%), and deployed interactive Preset BI dashboards with automated alert system for trading signal notifications.}
+          \resumeItemListEnd
+          
+      \resumeProjectHeading
+          {\textbf{IVA - Intelligent Virtual Assistant}}{Jan 2025 -- Jun 2025}
+          \resumeItemListStart
+            \resumeItem{Built production AI assistant integrating speech-to-text (Deepgram), text-to-speech (OpenAI TTS), and computer vision, achieving 85-90\% speech recognition and 80-90\% object detection accuracy across 1K+ test samples.}
+            \resumeItem{Designed full-stack architecture with React frontend, Flask REST API backend, and MySQL database supporting real-time voice communication via LiveKit API with sub-200ms latency.}
+          \resumeItemListEnd
+          
+      \resumeProjectHeading
+          {\textbf{Bitcoin Price Forecasting Study}}{Jan 2024 -- Jun 2024}
+          \resumeItemListStart
+            \resumeItem{Conducted time-series analysis on 7+ years of Bitcoin data (2016-2023) using ARIMA, SARIMAX, and Prophet models, identifying volatility patterns and seasonal trends for cryptocurrency price forecasting.}
+            \resumeItem{Achieved 97\% prediction accuracy with Prophet (3.1\% MAPE), outperforming traditional statistical models by 8\% through feature engineering and hyperparameter optimization.}
+            \resumeItem{Preprocessed and cleaned 50K+ historical price records using pandas, implementing data validation pipelines to handle missing values and outliers, improving model reliability by 12\%.}
+          \resumeItemListEnd
+    
+    \resumeSubHeadingListEnd
+
+\end{document}

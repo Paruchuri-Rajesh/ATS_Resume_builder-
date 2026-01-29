@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-notion"],
+      "env": {
+        "NOTION_API_KEY": "${NOTION_API_KEY}"
+      }
+    }
+  },
+  "description": "Notion MCP Server Configuration",
+  "capabilities": [
+    "database_query",
+    "page_creation",
+    "page_update",
+    "property_management"
+  ],
+  "database_schema": {
+    "description": "Job Application Tracking Database",
+    "properties": {
+      "Company": {
+        "type": "title",
+        "description": "Company name"
+      },
+      "Role": {
+        "type": "rich_text",
+        "description": "Job title/role"
+      },
+      "Status": {
+        "type": "select",
+        "options": ["Applied", "Interviewing", "Offer", "Rejected", "Withdrawn"]
+      },
+      "Date Applied": {
+        "type": "date",
+        "description": "Application date"
+      },
+      "Resume": {
+        "type": "url",
+        "description": "Link to generated resume"
+      },
+      "Cover Letter": {
+        "type": "url",
+        "description": "Link to generated cover letter"
+      },
+      "JD Summary": {
+        "type": "rich_text",
+        "description": "Brief job description summary"
+      },
+      "Notes": {
+        "type": "rich_text",
+        "description": "Additional notes"
+      }
+    }
+  },
+  "usage": {
+    "notion_tracker": "Create and update job application entries",
+    "status_tracking": "Monitor application progress"
+  }
+}
