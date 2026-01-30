@@ -102,7 +102,8 @@ Example output:
         job_description: JobDescription,
         resume_path: Optional[str] = None,
         cover_letter_path: Optional[str] = None,
-        match_quality: Optional[str] = None
+        match_quality: Optional[str] = None,
+        source_url: Optional[str] = None
     ) -> NotionEntry:
         """
         Create a Notion entry for a job application.
@@ -112,18 +113,23 @@ Example output:
             resume_path: Path to generated resume
             cover_letter_path: Path to generated cover letter
             match_quality: Optional assessment of match quality
+            source_url: URL where the job was found
 
         Returns:
             NotionEntry with page ID and URL
         """
         logger.info(f"Creating Notion entry for {job_description.job_title} at {job_description.company}")
 
+        # Use source_url from job_description if not provided directly
+        job_url = source_url or job_description.source_url
+
         # Format the data using LLM
         properties = await self._format_entry_data(
             job_description,
             resume_path,
             cover_letter_path,
-            match_quality
+            match_quality,
+            job_url
         )
 
         # Create the Notion page
@@ -152,7 +158,8 @@ Example output:
         jd: JobDescription,
         resume_path: Optional[str],
         cover_letter_path: Optional[str],
-        match_quality: Optional[str]
+        match_quality: Optional[str],
+        job_url: Optional[str] = None
     ) -> NotionPageProperties:
         """Format job data for Notion entry using LLM."""
 
@@ -171,7 +178,7 @@ Location: {jd.location or 'Not specified'}
 Job Description:
 {jd_text}
 
-Required Skills: {', '.join(jd.required_skills[:10])}
+Required Skills: {', '.join(jd.required_skills[:10]) if jd.required_skills else 'Not specified'}
 {f'Match Assessment: {match_quality}' if match_quality else ''}
 
 Create a brief JD summary (2-3 sentences) and suggest notes.
@@ -190,6 +197,7 @@ Output as JSON with: company, role, status, date_applied, jd_summary, notes"""
             role=parsed.get("role", jd.job_title),
             status=parsed.get("status", "Applied"),
             date_applied=parsed.get("date_applied", today),
+            job_url=job_url,
             resume_link=resume_path,
             cover_letter_link=cover_letter_path,
             jd_summary=parsed.get("jd_summary", self._generate_fallback_summary(jd)),
@@ -235,8 +243,13 @@ Output as JSON with: company, role, status, date_applied, jd_summary, notes"""
             "Role": {"rich_text": [{"text": {"content": properties.role}}]},
             "Status": {"select": {"name": properties.status}},
             "Date Applied": {"date": {"start": properties.date_applied}},
-            "JD Summary": {"rich_text": [{"text": {"content": properties.jd_summary}}]},
         }
+
+        if properties.jd_summary:
+            notion_properties["JD Summary"] = {"rich_text": [{"text": {"content": properties.jd_summary}}]}
+
+        if properties.job_url:
+            notion_properties["Job URL"] = {"url": properties.job_url}
 
         if properties.resume_link:
             notion_properties["Resume"] = {"url": properties.resume_link}

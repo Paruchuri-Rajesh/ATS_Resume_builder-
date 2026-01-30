@@ -12,6 +12,7 @@ const STEPS: Step[] = [
   { id: 'fetching_jd', name: 'Scraping Job Description', model: 'haiku' },
   { id: 'analyzing_profile', name: 'Analyzing Profile & Matching Projects', model: 'haiku' },
   { id: 'generating_resume', name: 'Generating ATS Resume', model: 'sonnet' },
+  { id: 'updating_notion', name: 'Updating Notion Tracker', model: 'haiku' },
 ]
 
 interface ProgressTrackerProps {

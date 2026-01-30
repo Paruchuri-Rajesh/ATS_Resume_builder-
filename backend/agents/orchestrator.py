@@ -22,6 +22,7 @@ from backend.agents.base_agent import BaseAgent, AgentExecutionError
 from backend.agents.jd_fetcher import JDFetcherAgent
 from backend.agents.profile_analyzer import ProfileAnalyzerAgent
 from backend.agents.resume_generator import ResumeGeneratorAgent
+from backend.agents.notion_tracker import NotionTrackerAgent
 from backend.services.token_tracker import TokenTracker
 from backend.models.schemas import (
     JobInput,
@@ -55,6 +56,8 @@ class OrchestratorAgent(BaseAgent):
         latex_generator: Optional[Any] = None,
         pdf_converter: Optional[Any] = None,
         scraper: Optional[Any] = None,
+        notion_mcp: Optional[Any] = None,
+        notion_database_id: Optional[str] = None,
         output_dir: str = "data/generated",
         pdf_content: Optional[Dict[str, Any]] = None,
         **kwargs  # Accept but ignore unused params for backward compatibility
@@ -71,6 +74,8 @@ class OrchestratorAgent(BaseAgent):
             latex_generator: LaTeX template processing service
             pdf_converter: PDF conversion service (compiles LaTeX to PDF)
             scraper: URL scraper service (rtrvr.ai)
+            notion_mcp: Notion MCP client for tracking
+            notion_database_id: Notion database ID for tracking
             output_dir: Directory for generated files
             pdf_content: Parsed master PDF content
         """
@@ -90,10 +95,18 @@ class OrchestratorAgent(BaseAgent):
             client, token_tracker, latex_template_path, pdf_converter, google_api_key, groq_api_key
         )
 
+        # Initialize Notion tracker if configured
+        self.notion_tracker = None
+        if notion_mcp and notion_database_id:
+            self.notion_tracker = NotionTrackerAgent(
+                client, token_tracker, notion_mcp, notion_database_id, google_api_key, groq_api_key
+            )
+            logger.info("Notion tracker enabled")
+
         # Tracking file
         self.tracking_file = Path("data/tracking.json")
 
-        logger.info(f"OrchestratorAgent initialized (simplified 3-step pipeline with Groq)")
+        logger.info(f"OrchestratorAgent initialized (simplified pipeline with Groq)")
 
     def set_pdf_content(self, pdf_content: Dict[str, Any]):
         """Set the PDF content for profile analysis."""
@@ -235,6 +248,43 @@ class OrchestratorAgent(BaseAgent):
             # Save to local tracking (silent, no progress update needed)
             await self._save_to_tracking(jd, resume_path, None, None)
 
+            # ============== Step 4: Update Notion (if configured) ==============
+            notion_url = None
+            if self.notion_tracker:
+                yield ProcessingProgress(
+                    step=AgentStep.UPDATING_NOTION,
+                    status="in_progress",
+                    model=ModelTier.HAIKU,
+                    message="Updating Notion with application details..."
+                )
+
+                try:
+                    notion_entry = await self.notion_tracker.execute(
+                        job_description=jd,
+                        resume_path=resume_path,
+                        source_url=job_input.job_url
+                    )
+                    notion_url = notion_entry.page_url
+
+                    yield ProcessingProgress(
+                        step=AgentStep.UPDATING_NOTION,
+                        status="completed",
+                        model=ModelTier.HAIKU,
+                        data={
+                            "page_id": notion_entry.page_id,
+                            "page_url": notion_url
+                        }
+                    )
+                    logger.info(f"Notion entry created: {notion_url}")
+                except Exception as e:
+                    logger.error(f"Failed to update Notion: {e}")
+                    yield ProcessingProgress(
+                        step=AgentStep.UPDATING_NOTION,
+                        status="completed",
+                        model=ModelTier.HAIKU,
+                        message=f"Notion update failed: {str(e)}"
+                    )
+
             # ============== Final: Complete ==============
             yield ProcessingProgress(
                 step=AgentStep.COMPLETED,
@@ -243,6 +293,7 @@ class OrchestratorAgent(BaseAgent):
                     "company": jd.company,
                     "role": jd.job_title,
                     "resume_path": resume_path,
+                    "notion_url": notion_url,
                     "costs": self.token_tracker.get_summary()
                 }
             )

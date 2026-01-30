@@ -283,9 +283,10 @@ class NotionPageProperties(BaseModel):
     role: str
     status: str = "Applied"
     date_applied: str
+    job_url: Optional[str] = None
     resume_link: Optional[str] = None
     cover_letter_link: Optional[str] = None
-    jd_summary: str
+    jd_summary: Optional[str] = None
     notes: Optional[str] = None
 
 

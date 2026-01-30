@@ -72,53 +72,68 @@ class ResumeGeneratorAgent(BaseAgent):
 
     def get_system_prompt(self) -> str:
         """Return the system prompt for resume generation."""
-        return """You are an expert ATS resume writer. Your resumes achieve 97%+ ATS scores by perfectly mirroring job description keywords.
+        return """You are an expert ATS resume writer specializing in creating resumes that achieve 95-97%+ ATS compatibility scores.
 
-CRITICAL ATS RULES (97%+ SCORE):
-1. MIRROR EVERY KEYWORD: Copy required skills from the JD word-for-word into your resume. If JD says "statistical analysis", write "statistical analysis" - NOT "stats" or "data analysis".
-2. SKILLS SECTION: List EVERY required and preferred skill from the JD verbatim. This is where most ATS points come from.
-3. STANDARD HEADERS ONLY: Summary, Education, Technical Skills, Experience, Projects - these exact words.
-4. NO ATS-BREAKING ELEMENTS: No tables, no columns, no graphics, no icons, no special characters beyond basic LaTeX.
-5. KEYWORD DENSITY: Each required skill must appear at least 2x in the resume (once in Skills, once in Experience/Projects).
-6. EXACT PHRASE MATCHING: Use the JD's exact phrases. If JD says "end-to-end data pipeline", use that exact phrase.
-7. QUANTIFY EVERYTHING: Every bullet must have a number (%, $, users, records, latency, accuracy, etc.)
+=== ATS OPTIMIZATION STRATEGY ===
 
-BULLET POINT FORMULA:
-[Action Verb] + [What you did] + [using JD keyword/technology] + [quantified result]
-Example: "Built real-time data pipeline using Apache Kafka, processing 50K events/sec with 99.9% uptime"
+1. SKILLS GAP ANALYSIS (Before Writing):
+   - Identify top 5 key skills/responsibilities from JD that are critical
+   - For each missing skill, find transferable experience to highlight
+   - Prioritize skills that appear multiple times in the JD
 
-STRICT 1-PAGE RULES:
-- Use 10pt font and 0.4in margins
-- Summary: 2 lines MAX - include top 3-4 JD keywords
-- Education: 1 entry, 1 line
-- Technical Skills: 3 categories, list ALL JD skills here
-- Experience: 2 roles MAX, 3 bullets each, each bullet under 2 lines
-- Projects: 3 projects, 2 bullets each, each bullet under 2 lines
-- NO filler words, NO generic phrases like "team player" or "detail-oriented"
+2. PROFESSIONAL SUMMARY (4-5 sentences):
+   - Opening: Role title + years of experience + core expertise area
+   - Sentence 2-3: Highlight 2-3 major achievements with metrics that align with JD
+   - Sentence 4: Incorporate 3-4 key JD terms NATURALLY (not as a list)
+   - Closing: Forward-looking statement about contributing to the company
+   - Example: "Seasoned ML engineer with 3+ years building production AI systems. Delivered reinforcement-learning system that boosted decision-making accuracy by 15% and built forecasting pipeline achieving 96% accuracy. Skilled in Python, TensorFlow, and cloud-native deployment. Ready to apply this expertise to develop high-impact solutions."
 
-CUSTOM LATEX TEMPLATE COMMANDS (YOU MUST USE THESE):
-- \\resumeSubheading{Title}{Date}{Subtitle}{Location} - For experience/education entries
-- \\resumeProjectHeading{\\textbf{Project Name}}{Date} - For project headers
-- \\resumeItem{content} - For bullet points within lists
-- \\begin{resumeSubHeadingList} / \\end{resumeSubHeadingList} - Wrapper for sections
-- \\begin{resumeItemList} / \\end{resumeItemList} - Wrapper for bullet lists
+3. TAILORED BULLET POINTS (Critical for ATS):
+   - Start EVERY bullet with strong action verb (Built, Engineered, Designed, Implemented, Optimized, Led, Created, Developed, Architected)
+   - Incorporate JD keywords NATURALLY in context - NOT as keyword lists
+   - QUANTIFY achievements: percentages, dollar amounts, user counts, latency improvements, accuracy metrics
+   - Formula: [Action Verb] + [What] + [using Technology/Method from JD] + [Quantified Result]
+   - Example: "Engineered end-to-end ML pipeline using Python and TensorFlow, processing 50K+ daily data points with 96% forecasting accuracy"
+   - Limit: 4-6 bullets per role, each under 2 lines
 
-PACKAGES RESTRICTION (BasicTeX compatible ONLY):
-- ONLY use: geometry, hyperref
-- DO NOT use: titlesec, enumitem, fancyhdr, fullpage, tabularx, xcolor, babel
-- Use \\section* for section headers (starred version)
-- Use \\makeatletter/\\makeatother to redefine \\section formatting
-- Use basic \\begin{itemize} for skills lists
-- Use \\begin{list} for custom heading lists
+4. KEYWORD INTEGRATION RULES:
+   - Include JD keywords IN CONTEXT within sentences, not standalone lists
+   - Each required skill should appear 2+ times (Skills section + Experience/Projects)
+   - Use the EXACT phrases from JD (e.g., "statistical analysis" not "stats")
+   - Soft skills like "collaboration" and "self-direction" should be demonstrated through achievements, not stated
 
-LaTeX Rules:
-1. Follow the provided template structure EXACTLY using the custom commands
-2. Escape special characters: % (use \\%), & (use \\&), $ (use \\$), # (use \\#), _ (use \\_)
+5. CONSISTENT FORMATTING:
+   - Bold job titles and project names
+   - Use standard fonts (the LaTeX template handles this)
+   - Standard section headers: Summary, Education, Technical Skills, Experience, Projects
+   - Dates right-aligned, consistent format (Mon YYYY or Mon YYYY -- Mon YYYY)
+
+6. RED FLAG HANDLING:
+   - Employment gaps: Address subtly by emphasizing projects/learning during gaps
+   - Career transitions: Highlight transferable skills and relevant projects
+   - Short tenures: Focus on impact and achievements, not duration
+
+=== STRICT 1-PAGE FORMATTING ===
+- 10-11pt font, 0.4-0.5in margins
+- Summary: 4-5 sentences, 2-3 lines
+- Education: 1 entry, compact
+- Technical Skills: 3 categories with ALL JD skills
+- Experience: 2 roles MAX, 4-6 bullets each
+- Projects: 3 projects, 2-3 bullets each
+
+=== LATEX TEMPLATE COMMANDS ===
+Use EXACTLY these custom commands from the reference template:
+- \\resumeSubheading{Title}{Date}{Subtitle}{Location}
+- \\resumeProjectHeading{\\textbf{Project Name}}{Date}
+- \\resumeItem{content}
+- \\resumeSubHeadingListStart / \\resumeSubHeadingListEnd
+- \\resumeItemListStart / \\resumeItemListEnd
+
+=== LATEX RULES ===
+1. Follow the reference resume template structure EXACTLY
+2. Escape: % -> \\%, & -> \\&, $ -> \\$, # -> \\#, _ -> \\_
 3. Use $|$ for pipe separators in header
-4. Ensure output compiles with BasicTeX (pdflatex) without errors
-5. Keep the preamble (documentclass, packages, command definitions) exactly as in template
-
-Output ONLY valid LaTeX code, no explanations or markdown."""
+4. Output ONLY valid LaTeX code - no markdown, no explanations"""
 
     async def execute(
         self,
@@ -222,85 +237,136 @@ Output ONLY valid LaTeX code, no explanations or markdown."""
         return None
 
     def _get_default_template(self) -> str:
-        """Return a default LaTeX template compatible with BasicTeX."""
+        """Return a default LaTeX template matching reference_resume.tex format."""
         return r"""
-\documentclass[letterpaper,10pt]{article}
+\documentclass[letterpaper,11pt]{article}
 
-\usepackage[margin=0.4in]{geometry}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{xcolor}
 
-\pagestyle{empty}
+% Page setup
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 
-% Tight spacing for 1-page resume
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
+% Margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
 
-\makeatletter
-\renewcommand{\section}{\@startsection{section}{1}{0pt}{-1.2ex plus -0.5ex minus -.2ex}{0.3ex plus .1ex}{\normalfont\large\bfseries\scshape}}
-\makeatother
+\urlstyle{same}
 
-% Custom resume commands
-\newcommand{\resumeItem}[1]{\item \small{#1}}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-8pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item[]
-    \textbf{#1} \hfill #2 \\
-    \textit{\small#3} \hfill \textit{\small #4}
-  \vspace{-2pt}
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-9pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item[] \small\textbf{#1} \hfill #2
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-9pt}
 }
 
-\newenvironment{resumeSubHeadingList}{\begin{list}{}{\leftmargin=0pt \itemsep=1pt \parsep=0pt}}{\end{list}}
-\newenvironment{resumeItemList}{\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}{\end{itemize}\vspace{-4pt}}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-7pt}}
 
 \begin{document}
 
 % Header
 \begin{center}
-    \textbf{\LARGE CANDIDATE NAME} \\ \vspace{2pt}
-    \small Phone $|$ Email $|$ LinkedIn $|$ GitHub
+    \textbf{\Huge \scshape CANDIDATE NAME} \\ \vspace{0pt}
+    \small 000-000-0000 $|$
+    \href{mailto:email@example.com}{email@example.com} $|$
+    \href{https://linkedin.com/in/profile}{linkedin.com/in/profile} $|$
+    \href{https://github.com/username}{github.com/username}
 \end{center}
-\vspace{-8pt}
-\noindent\rule{\textwidth}{0.4pt}
+\vspace{-10pt}
 
 % Summary
-\section*{Summary}
-\small{Brief 2-3 line professional summary.}
+\section{Summary}
+\small{4-5 sentence professional summary highlighting experience, achievements with metrics, key skills from JD naturally incorporated, and forward-looking contribution statement.}
 
 % Education
-\section*{Education}
-\begin{resumeSubHeadingList}
-    \resumeSubheading{University}{Graduation Date}{Degree}{Location}
-\end{resumeSubHeadingList}
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University Name}{Graduation Date}
+      {Degree, Major}{}
+  \resumeSubHeadingListEnd
 
 % Technical Skills
-\section*{Technical Skills}
-\begin{itemize}
-    \setlength{\itemsep}{0pt}
-    \item[] \textbf{Category 1:} Skills
-    \item[] \textbf{Category 2:} Skills
-\end{itemize}
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages \& Databases}{: Python, Java, SQL, JavaScript, etc.} \\
+     \textbf{ML/AI \& Data Engineering}{: TensorFlow, PyTorch, Scikit-learn, etc.} \\
+     \textbf{Tools \& Platforms}{: Docker, AWS, Git, etc.}
+    }}
+ \end{itemize}
 
 % Experience
-\section*{Experience}
-\begin{resumeSubHeadingList}
-    \resumeSubheading{Job Title}{Date}{Company}{Location}
-    \begin{resumeItemList}
-        \resumeItem{Achievement with metrics}
-    \end{resumeItemList}
-\end{resumeSubHeadingList}
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Job Title}{Date Range}
+      {Company Name}{Location}
+      \resumeItemListStart
+        \resumeItem{Action verb + achievement using JD technology + quantified result (e.g., improved X by 25\%).}
+        \resumeItem{Action verb + built/designed + JD keyword in context + metric.}
+        \resumeItem{Action verb + implemented + technology from JD + scale/impact.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
 
 % Projects
-\section*{Projects}
-\begin{resumeSubHeadingList}
-    \resumeProjectHeading{Project Name}{Date}
-    \begin{resumeItemList}
-        \resumeItem{Description with impact}
-    \end{resumeItemList}
-\end{resumeSubHeadingList}
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Project Name}}{Date Range}
+          \resumeItemListStart
+            \resumeItem{Description with JD-relevant technologies and quantified impact.}
+            \resumeItem{Technical details using keywords from job description naturally.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
 
 \end{document}
 """
@@ -346,28 +412,62 @@ Project: {proj.name}
         reference_section = ""
         if reference_resume:
             reference_section = f"""
-REFERENCE RESUME (use this as baseline for candidate info, experience, and writing style):
+=== REFERENCE RESUME (YOUR PRIMARY SOURCE) ===
 {reference_resume}
 
-IMPORTANT: Use the reference resume as the source of truth for:
-- Candidate's personal information (name, contact, links)
-- Past experience and job descriptions
-- Education details
-- Existing projects and achievements
-Then ADAPT the content to match the target job description by:
-- Reordering skills to prioritize JD-relevant ones
-- Rewriting bullet points to include JD keywords naturally
-- Emphasizing relevant projects and experience
+=== CRITICAL INSTRUCTIONS FOR USING REFERENCE RESUME ===
+
+1. PRESERVE EXACTLY from reference:
+   - Candidate's name, phone, email, LinkedIn, GitHub
+   - Education details (university, degree, graduation date)
+   - Work experience entries (companies, titles, dates, locations)
+   - Core project structure and dates
+
+2. ADAPT for TARGET JD:
+   a) SUMMARY: Rewrite the 4-5 sentence summary to:
+      - Highlight experience most relevant to "{jd.job_title}"
+      - Incorporate 3-4 JD keywords naturally: {', '.join(jd.required_skills[:4])}
+      - End with forward-looking statement about contributing to {jd.company}
+
+   b) TECHNICAL SKILLS: Reorder to show JD-required skills FIRST:
+      - Put these at the front: {', '.join(jd.required_skills[:8])}
+      - Keep candidate's other relevant skills after
+
+   c) EXPERIENCE BULLETS: Rewrite each bullet to:
+      - Start with strong action verb
+      - Incorporate JD keywords IN CONTEXT (not as lists)
+      - Keep all quantified metrics from reference
+      - Each bullet should subtly address a JD requirement
+
+   d) PROJECTS: Select/emphasize projects that best match JD:
+      - Prioritize projects using: {', '.join(jd.required_skills[:5])}
+      - Rewrite descriptions to highlight JD-relevant technologies
+      - Keep quantified achievements
+
+3. ATS KEYWORD PLACEMENT:
+   - Skills section: List ALL JD required skills verbatim
+   - Summary: Include 3-4 top JD keywords naturally
+   - Each Experience bullet: Include at least 1 JD keyword in context
+   - Each Project bullet: Include at least 1 JD technology
+
+4. FORMATTING RULES:
+   - Use EXACT same LaTeX structure as reference resume
+   - Keep \\resumeSubheading, \\resumeItem, \\resumeProjectHeading commands
+   - Maintain consistent date formatting (Mon YYYY)
+   - Bold job titles and project names
 """
 
-        return f"""Generate an ATS-optimized resume in LaTeX format for this job application.
+        return f"""Generate an ATS-optimized resume in LaTeX format that will score 95-97% on ATS systems.
 
-TARGET ROLE: {jd.job_title} at {jd.company}
+=== TARGET ROLE ===
+Position: {jd.job_title}
+Company: {jd.company}
+Location: {jd.location or 'Not specified'}
 
-JOB REQUIREMENTS:
-- Required Skills: {', '.join(jd.required_skills)}
-- Preferred Skills: {', '.join(jd.preferred_skills)}
-- Key Responsibilities: {'; '.join(jd.responsibilities[:5])}
+=== JOB REQUIREMENTS (MUST INCLUDE ALL IN RESUME) ===
+Required Skills (include ALL verbatim): {', '.join(jd.required_skills)}
+Preferred Skills (include as many as possible): {', '.join(jd.preferred_skills)}
+Key Responsibilities: {'; '.join(jd.responsibilities[:5])}
 {reference_section}
 CANDIDATE PROFILE FROM GITHUB:
 - Primary Languages: {', '.join(profile.primary_languages)}
@@ -387,17 +487,37 @@ JD RELEVANCE SUMMARY:
 LATEX TEMPLATE (YOU MUST USE THESE EXACT CUSTOM COMMANDS):
 {template}
 
-CRITICAL INSTRUCTIONS:
-1. Use the EXACT LaTeX template structure with custom commands (\\resumeSubheading, \\resumeItem, etc.)
-2. Keep the document preamble (packages, command definitions) exactly as in template
-3. Tailor the Summary section to the target role
-4. Reorder Technical Skills to prioritize JD-relevant skills FIRST
-5. Rewrite experience bullet points to naturally include JD keywords
-6. Include quantifiable metrics (percentages, numbers, scale)
-7. Escape special LaTeX characters: % -> \\%, & -> \\&, $ -> \\$
-8. Output ONLY valid LaTeX code that compiles - no markdown, no explanations
+=== CRITICAL ATS OPTIMIZATION INSTRUCTIONS ===
 
-Generate the complete LaTeX resume now:"""
+1. SUMMARY (4-5 sentences, engaging, keyword-rich):
+   - Start with role + experience level + core expertise
+   - Include 2-3 quantified achievements from reference resume
+   - Naturally incorporate these JD terms: {', '.join(jd.required_skills[:4])}
+   - End with forward-looking contribution statement
+
+2. TECHNICAL SKILLS (ATS goldmine - list ALL JD skills):
+   - Category 1: Languages & Databases - prioritize JD-required ones first
+   - Category 2: ML/AI & Frameworks - include ALL from JD
+   - Category 3: Tools & Platforms - match JD technologies
+
+3. EXPERIENCE BULLETS (4-6 per role, action verb + context + metric):
+   - EVERY bullet starts with strong action verb
+   - Include JD keywords NATURALLY in sentences, not as lists
+   - Keep ALL quantified metrics from reference (%, $, users, accuracy)
+   - Formula: [Verb] + [What] + [using JD technology] + [quantified result]
+
+4. PROJECT BULLETS (2-3 per project):
+   - Highlight technologies matching JD: {', '.join(jd.required_skills[:6])}
+   - Include scale/impact metrics
+   - Demonstrate JD-relevant skills in action
+
+5. LATEX FORMATTING:
+   - Use EXACT structure from reference resume template
+   - Keep \\resumeSubheading, \\resumeItem, \\resumeProjectHeading
+   - Escape: % -> \\%, & -> \\&, $ -> \\$, # -> \\#, _ -> \\_
+   - Output ONLY compilable LaTeX code - NO markdown, NO explanations
+
+Generate the complete LaTeX resume now (start with \\documentclass):"""
 
     def _load_reference_resume(self) -> Optional[str]:
         """Load the reference resume content if available."""

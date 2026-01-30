@@ -387,7 +387,7 @@ async def websocket_progress(websocket: WebSocket, job_id: str):
         # Create token tracker for this job
         token_tracker = create_tracker()
 
-        # Create orchestrator with PDF content
+        # Create orchestrator with PDF content and Notion integration
         orchestrator = OrchestratorAgent(
             client=app.state.anthropic_client,
             token_tracker=token_tracker,
@@ -397,6 +397,8 @@ async def websocket_progress(websocket: WebSocket, job_id: str):
             latex_generator=app.state.latex_generator,
             pdf_converter=app.state.pdf_converter,  # For PDF generation
             scraper=app.state.url_scraper,
+            notion_mcp=app.state.notion_mcp,  # Notion client for tracking
+            notion_database_id=settings.NOTION_DATABASE_ID if app.state.notion_mcp else None,
             pdf_content=app.state.master_resume_content  # Pass PDF content
         )
 
